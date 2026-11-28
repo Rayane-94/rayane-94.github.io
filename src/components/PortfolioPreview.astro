@@ -52,7 +52,9 @@ const { data, slug } = Astro.props.project;
 	}
 
 	/* Exception pour l'escape game qui garde le style original */
-	img[src*="escapegame.png"] {
+	img[src*="escapegame.png"],
+	img[src*="ramasse-cover"],
+	img[src*="planning-benevoles-cover"] {
 		object-fit: cover;
 	}
 

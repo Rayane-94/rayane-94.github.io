@@ -9,7 +9,7 @@ tags:
   - Rust
   - Concurrence
   - Terminal UI (Ratatui)
-order: 3
+order: 5
 ---
 
 ## Un essaim de robots qui s'auto-organise

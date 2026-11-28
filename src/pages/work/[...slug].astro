@@ -163,6 +163,33 @@ const { Content } = await entry.render();
 		border: 1px solid var(--gray-800);
 	}
 
+	.content :global(table) {
+		width: 100%;
+		border-collapse: collapse;
+		margin: 1rem 0;
+		font-size: var(--text-sm);
+	}
+
+	.content :global(th),
+	.content :global(td) {
+		padding: 0.6rem 0.9rem;
+		text-align: left;
+		border-bottom: 1px solid var(--gray-800);
+		vertical-align: top;
+	}
+
+	.content :global(th) {
+		color: var(--gray-0);
+		font-weight: 600;
+		border-bottom: 2px solid var(--accent-regular);
+	}
+
+	.content :global(td:first-child) {
+		white-space: nowrap;
+		font-weight: 600;
+		color: var(--gray-0);
+	}
+
 	.content :global(blockquote) {
 		font-size: var(--text-lg);
 		font-family: var(--font-brand);
