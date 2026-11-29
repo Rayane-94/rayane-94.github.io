@@ -14,7 +14,7 @@
     "@astrojs/sitemap": "^3.7.0",
     "@iconify-json/mdi": "^1.1.66",
     "@iconify-json/simple-icons": "^1.2.101",
-    "astro": "^5.16.10",
+    "astro": "^7.4.7",
     "astro-icon": "^1.1.0",
     "typescript": "^5.3.3"
   }
