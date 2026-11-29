@@ -1,14 +1,24 @@
 ---
 import Icon from './CustomIcon.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import LangToggle from './LangToggle.astro';
 import type { iconPaths } from './IconPaths';
+import { getLangFromUrl, localizePath, useTranslations } from '../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const homeHref = localizePath('/', lang);
 
 /** Main menu items */
 const textLinks: { label: string; href: string }[] = [
-	{ label: 'Accueil', href: '/' },
-	{ label: 'Projets', href: '/work/' },
-	{ label: 'A propos', href: '/about/' },
+	{ label: t('nav.home'), href: homeHref },
+	{ label: t('nav.work'), href: localizePath('/work/', lang) },
+	{ label: t('nav.about'), href: localizePath('/about/', lang) },
 ];
+
+/** Lien actif : la page elle-même, ou une sous-page (ex. un projet dans « Projets ») */
+const isActive = (href: string) =>
+	Astro.url.pathname === href || (href !== homeHref && Astro.url.pathname.startsWith(href));
 
 /** Icon links to social media — edit these with links to your profiles! */
 const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[] = [
@@ -20,14 +30,14 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
 
 <nav>
 	<div class="menu-header">
-		<a href="/" class="site-title">
+		<a href={homeHref} class="site-title">
 			<Icon icon="terminal-window" color="var(--accent-regular)" size="1.6em" gradient />
 			Rayane. B
 		</a>
 		<menu-button>
 			<template>
 				<button class="menu-button" aria-expanded="false">
-					<span class="sr-only">Menu</span>
+					<span class="sr-only">{t('nav.menu')}</span>
 					<Icon icon="list" />
 				</button>
 			</template>
@@ -39,15 +49,8 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
 				textLinks.map(({ label, href }) => (
 					<li>
 						<a
-							aria-current={Astro.url.pathname === href}
-							class:list={[
-								'link',
-								{
-									active:
-										Astro.url.pathname === href ||
-										(href !== '/' && Astro.url.pathname.startsWith(href)),
-								},
-							]}
+							aria-current={Astro.url.pathname === href ? 'page' : undefined}
+							class:list={['link', { active: isActive(href) }]}
 							href={href}
 						>
 							{label}
@@ -77,15 +80,8 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
 				textLinks.map(({ label, href }) => (
 					<li>
 						<a
-							aria-current={Astro.url.pathname === href}
-							class:list={[
-								'link',
-								{
-									active:
-										Astro.url.pathname === href ||
-										(href !== '/' && Astro.url.pathname.startsWith(href)),
-								},
-							]}
+							aria-current={Astro.url.pathname === href ? 'page' : undefined}
+							class:list={['link', { active: isActive(href) }]}
 							href={href}
 						>
 							{label}
@@ -106,7 +102,8 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
 				}
 			</div>
 
-			<div class="theme-toggle">
+			<div class="toggles">
+				<LangToggle />
 				<ThemeToggle />
 			</div>
 		</div>
@@ -268,9 +265,10 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
 		color: var(--accent-text-over);
 	}
 
-	.theme-toggle {
+	.toggles {
 		display: flex;
 		align-items: center;
+		gap: 0.5rem;
 		height: calc(var(--icon-size) + 2 * var(--icon-padding));
 	}
 

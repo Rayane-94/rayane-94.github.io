@@ -1,23 +1,33 @@
 ---
 import Icon from './CustomIcon.astro';
+import { getLangFromUrl } from '../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+
+const skills = {
+	fr: [
+		{ icon: 'terminal-window', title: 'Full Stack', text: "J'aime apprendre de nouvelles technologies, qu'elles soient orientées front, back ou autre." },
+		{ icon: 'trophy', title: 'Challenger', text: "J'aime me lancer des défis pour progresser en continu." },
+		{ icon: 'strategy', title: 'Communication', text: "J'aime échanger avec des personnes qui m'aident à progresser et qui ont des choses à m'apprendre." },
+	],
+	en: [
+		{ icon: 'terminal-window', title: 'Full Stack', text: 'I enjoy learning new technologies, whether front end, back end or anything in between.' },
+		{ icon: 'trophy', title: 'Challenger', text: 'I like setting myself challenges so I keep improving.' },
+		{ icon: 'strategy', title: 'Communication', text: 'I enjoy working with people who help me grow and have things to teach me.' },
+	],
+} as const;
 ---
 
 <section class="box skills">
-	<div class="stack gap-2 lg:gap-4">
-		<Icon icon="terminal-window" color="var(--accent-regular)" size="2.5rem" gradient />
-		<h2>Full Stack</h2>
-		<p>J'adore apprendre des nouvelles technologie qu'elle soit orienté front,back ou autres. </p>
-	</div>
-	<div class="stack gap-2 lg:gap-4">
-		<Icon icon="trophy" color="var(--accent-regular)" size="2.5rem" gradient />
-		<h2>Challenger</h2>
-		<p>J'aime me mettre des défis afin d'evoluer constamment.</p>
-	</div>
-	<div class="stack gap-2 lg:gap-4">
-		<Icon icon="strategy" color="var(--accent-regular)" size="2.5rem" gradient />
-		<h2>Communication</h2>
-		<p>J'aime échanger avec des personnes qui m'aide a devenir meilleur et m'apprendre des choses.</p>
-	</div>
+	{
+		skills[lang].map((skill) => (
+			<div class="stack gap-2 lg:gap-4">
+				<Icon icon={skill.icon} color="var(--accent-regular)" size="2.5rem" gradient />
+				<h2>{skill.title}</h2>
+				<p>{skill.text}</p>
+			</div>
+		))
+	}
 </section>
 
 <style>

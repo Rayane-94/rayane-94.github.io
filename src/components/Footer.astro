@@ -1,5 +1,7 @@
 ---
-import Icon from './CustomIcon.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+
+const t = useTranslations(getLangFromUrl(Astro.url));
 const currentYear = new Date().getFullYear();
 ---
 
@@ -11,7 +13,7 @@ const currentYear = new Date().getFullYear();
 	</div>
 	<p class="socials">
 		<a href="https://github.com/Rayane-94"> GitHub</a>
-		<button type="button" class="copy-email-btn" data-copy-email="rayanebesrour.pro@gmail.com">
+		<button type="button" class="copy-email-btn" data-copy-email="rayanebesrour.pro@gmail.com" data-copied-label={t('footer.copied')}>
 			<span class="copy-email-label">rayanebesrour.pro@gmail.com</span>
 		</button>
 	</p>

@@ -1,0 +1,48 @@
+---
+// Liste des projets, partagée par /work/ (français) et /en/work/ (anglais)
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+import ContactCTA from '../components/ContactCTA.astro';
+import PortfolioPreview from '../components/PortfolioPreview.astro';
+import Hero from '../components/Hero.astro';
+import Grid from '../components/Grid.astro';
+
+import { getProjects } from '../i18n/projects';
+import { getLangFromUrl } from '../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const projects = await getProjects(lang);
+
+const text = {
+	fr: {
+		metaTitle: 'Mes projets | Rayane Besrour',
+		metaDescription: 'Les projets de Rayane Besrour, développeur Full Stack : applications mobiles, automatisations, IA et web.',
+		title: 'Mes projets',
+		tagline: "Jetez un coup d'œil à mes projets les plus récents.",
+	},
+	en: {
+		metaTitle: 'My projects | Rayane Besrour',
+		metaDescription: 'Projects by Rayane Besrour, Full Stack developer: mobile apps, automation, AI and web.',
+		title: 'My projects',
+		tagline: 'Take a look at my most recent projects.',
+	},
+}[lang];
+---
+
+<BaseLayout title={text.metaTitle} description={text.metaDescription}>
+	<div class="stack gap-20">
+		<main class="wrapper stack gap-8">
+			<Hero title={text.title} tagline={text.tagline} align="start" />
+			<Grid variant="offset">
+				{
+					projects.map((project) => (
+						<li>
+							<PortfolioPreview project={project} />
+						</li>
+					))
+				}
+			</Grid>
+		</main>
+		<ContactCTA />
+	</div>
+</BaseLayout>
