@@ -1,17 +1,22 @@
 ---
 import '../styles/global.css';
+import { getAlternatePath, getLangFromUrl, useTranslations } from '../i18n/ui';
 
 interface Props {
 	title?: string | undefined;
 	description?: string | undefined;
 }
 
-const {
-	title = 'Rayane B: Portfolio',
-	description = 'Portfolio de Rayane B, développeur web et mobile. Découvrez mes projets et compétences.',
-} = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const { title = t('meta.title'), description = t('meta.description') } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+// La même page dans chaque langue, pour que Google relie les deux versions
+const alternateFr = new URL(getAlternatePath(Astro.url.pathname, 'fr'), Astro.site);
+const alternateEn = new URL(getAlternatePath(Astro.url.pathname, 'en'), Astro.site);
 ---
 
 <meta charset="UTF-8" />
@@ -23,8 +28,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 <!-- Canonical -->
 <link rel="canonical" href={canonicalURL.href} />
 
+<!-- Versions linguistiques -->
+<link rel="alternate" hreflang="fr" href={alternateFr.href} />
+<link rel="alternate" hreflang="en" href={alternateEn.href} />
+<link rel="alternate" hreflang="x-default" href={alternateFr.href} />
+
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
+<meta property="og:locale" content={lang === 'en' ? 'en_US' : 'fr_FR'} />
+<meta property="og:locale:alternate" content={lang === 'en' ? 'fr_FR' : 'en_US'} />
 <meta property="og:url" content={canonicalURL.href} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />

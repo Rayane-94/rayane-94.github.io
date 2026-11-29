@@ -1,0 +1,57 @@
+---
+// Bouton FR / EN : un simple lien vers la même page dans l'autre langue
+// (une URL par langue, pour que Google indexe les deux versions).
+import { getAlternatePath, getLangFromUrl, useTranslations } from '../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const target = lang === 'fr' ? 'en' : 'fr';
+const href = getAlternatePath(Astro.url.pathname, target);
+---
+
+<a href={href} hreflang={target} lang={target} aria-label={t('lang.switch')} title={t('lang.switch')}>
+	<span class:list={['option', { active: lang === 'fr' }]}>FR</span>
+	<span class:list={['option', { active: lang === 'en' }]}>EN</span>
+</a>
+
+<style>
+	/* Même style que le bouton clair / sombre */
+	a {
+		display: flex;
+		border-radius: 999rem;
+		background-color: var(--gray-999);
+		box-shadow: inset 0 0 0 1px var(--accent-overlay);
+		text-decoration: none;
+		font-family: var(--font-brand);
+		font-size: 0.75rem;
+		font-weight: 600;
+		line-height: 1;
+	}
+
+	.option {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 999rem;
+		color: var(--accent-overlay);
+		transition: color var(--theme-transition), background-color var(--theme-transition);
+	}
+
+	.option.active {
+		background-color: var(--accent-regular);
+		color: var(--accent-text-over);
+	}
+
+	a:hover .option:not(.active),
+	a:focus-visible .option:not(.active) {
+		color: var(--accent-regular);
+	}
+
+	@media (forced-colors: active) {
+		.option.active {
+			background-color: SelectedItem;
+		}
+	}
+</style>

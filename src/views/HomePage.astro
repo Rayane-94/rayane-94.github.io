@@ -1,0 +1,279 @@
+---
+// Page d'accueil, partagée par / (français) et /en/ (anglais)
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+import CallToAction from '../components/CallToAction.astro';
+import Grid from '../components/Grid.astro';
+import Hero from '../components/Hero.astro';
+import { Icon } from 'astro-icon/components';
+import Pill from '../components/Pill.astro';
+import PortfolioPreview from '../components/PortfolioPreview.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import Skills from '../components/Skills.astro';
+
+import { getProjects } from '../i18n/projects';
+import { getLangFromUrl, localizePath } from '../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+
+// Les 4 projets mis en avant (par `order`, puis du plus récent)
+const projects = (await getProjects(lang)).slice(0, 4);
+
+const text = {
+	fr: {
+		title: "Bonjour, je m'appelle Rayane",
+		tagline:
+			"Développeur Full Stack basé en région parisienne et diplômé d'un Mastère à l'EFREI, j'ai 3 ans d'expérience, dont 2 chez SNCF Réseau où j'ai développé en autonomie une application utilisée à l'échelle nationale.",
+		pills: ['Développeur Full Stack', "3 ans d'expérience", 'Bac+5', 'Disponible'],
+		photoAlt: 'Rayane Besrour',
+		projectsTitle: 'Mes projets',
+		projectsText: 'Une sélection de mes projets les plus récents et les plus aboutis.',
+		projectsCta: 'En savoir plus',
+		interestsTitle: "Centres d'intérêt",
+		interestsText: "{text.interestsText}",
+		interests: ['Veille IA', 'Bénévolat associatif', 'Randonnée', 'Musculation', 'Échecs', 'Lecture'],
+	},
+	en: {
+		title: "Hi, I'm Rayane",
+		tagline:
+			"Full Stack developer based in the Paris area with a Master's degree from EFREI. I have 3 years of experience, including 2 at SNCF Réseau, France's rail network operator, where I independently built an application used nationwide.",
+		pills: ['Full Stack Developer', '3 years of experience', "Master's degree", 'Available'],
+		photoAlt: 'Rayane Besrour',
+		projectsTitle: 'My projects',
+		projectsText: 'A selection of my most recent and most complete projects.',
+		projectsCta: 'See all projects',
+		interestsTitle: 'Interests',
+		interestsText: 'What keeps me busy outside of code, and sometimes a little inside it.',
+		interests: ['Keeping up with AI', 'Volunteering', 'Hiking', 'Weight training', 'Chess', 'Reading'],
+	},
+}[lang];
+---
+
+<BaseLayout>
+	<div class="stack gap-20 lg:gap-48">
+		<div class="wrapper stack gap-8 lg:gap-20">
+			<header class="hero">
+				<Hero
+					title={text.title}
+					tagline={text.tagline}
+					align="start"
+				>
+					<div class="roles">
+						<Pill><Icon name="code" size={40} /> {text.pills[0]}</Pill>
+						<Pill><Icon name="briefcase" size={40} /> {text.pills[1]}</Pill>
+						<Pill><Icon name="graduation" size={40} /> {text.pills[2]}</Pill>
+						<Pill><Icon name="mdi:calendar-check" size={40} /> {text.pills[3]}</Pill>
+					</div>
+				</Hero>
+
+				<img
+					alt={text.photoAlt}
+					width="480"
+					height="620"
+					src="/assets/photo_rayane.jpg"
+				/>
+			</header>
+
+			<Skills />
+		</div>
+
+		<main class="wrapper stack gap-20 lg:gap-48">
+			<section class="section with-background with-cta">
+				<header class="section-header stack gap-2 lg:gap-4">
+					<h3>{text.projectsTitle}</h3>
+					<p>{text.projectsText}</p>
+				</header>
+
+				<div class="gallery">
+					<Grid variant="offset">
+						{
+							projects.map((project) => (
+								<li>
+									<PortfolioPreview project={project} />
+								</li>
+							))
+						}
+					</Grid>
+				</div>
+
+				<div class="cta">
+					<CallToAction href={localizePath('/work/', lang)}>
+						{text.projectsCta}
+						<Icon name="mdi:arrow-right" size={20} />
+					</CallToAction>
+				</div>
+			</section>
+
+			<section class="section with-background bg-variant">
+				<header class="section-header stack gap-2 lg:gap-4">
+					<h3>{text.interestsTitle}</h3>
+					<p>
+						{text.interestsText}
+					</p>
+				</header>
+
+				<div class="gallery">
+					<Grid variant="small">
+						{
+							text.interests.map((brand) => (
+								<li class="mention-card">
+									<p>{brand}</p>
+								</li>
+							))
+						}
+					</Grid>
+				</div>
+			</section>
+		</main>
+
+		<ContactCTA />
+	</div>
+</BaseLayout>
+
+<style>
+	.hero {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 2rem;
+	}
+
+	.roles {
+		display: none;
+	}
+
+	.hero img {
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		object-position: center;
+		border-radius: 1.5rem;
+		box-shadow: var(--shadow-md);
+	}
+
+	@media (min-width: 50em) {
+		.hero {
+			display: grid;
+			/* minmax(0, …) : les badges ne peuvent plus élargir la colonne de texte
+			   et rétrécir la photo */
+			grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+			padding-inline: 2.5rem;
+			gap: 3.75rem;
+		}
+
+		.roles {
+			margin-top: 0.5rem;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.5rem;
+		}
+
+		.hero img {
+			aspect-ratio: 3 / 4;
+			border-radius: 4.5rem;
+			object-fit: cover;
+		}
+	}
+
+	/* ====================================================== */
+
+	.section {
+		display: grid;
+		gap: 2rem;
+	}
+
+	.with-background {
+		position: relative;
+	}
+
+	.with-background::before {
+		--hero-bg: var(--bg-image-subtle-2);
+
+		content: '';
+		position: absolute;
+		pointer-events: none;
+		left: 50%;
+		width: 100vw;
+		aspect-ratio: calc(2.25 / var(--bg-scale));
+		top: 0;
+		transform: translateY(-75%) translateX(-50%);
+		background:
+			url('/assets/backgrounds/noise.png') top center/220px repeat,
+			var(--hero-bg) center center / var(--bg-gradient-size) no-repeat,
+			var(--gray-999);
+		background-blend-mode: overlay, normal, normal, normal;
+		mix-blend-mode: var(--bg-blend-mode);
+		z-index: -1;
+	}
+
+	.with-background.bg-variant::before {
+		--hero-bg: var(--bg-image-subtle-1);
+	}
+
+	.section-header {
+		justify-self: center;
+		text-align: center;
+		max-width: 50ch;
+		font-size: var(--text-md);
+		color: var(--gray-300);
+	}
+
+	.section-header h3 {
+		font-size: var(--text-2xl);
+	}
+
+	@media (min-width: 50em) {
+		.section {
+			grid-template-columns: repeat(4, 1fr);
+			grid-template-areas: 'header header header header' 'gallery gallery gallery gallery';
+			gap: 5rem;
+		}
+
+		.section.with-cta {
+			grid-template-areas: 'header header header cta' 'gallery gallery gallery gallery';
+		}
+
+		.section-header {
+			grid-area: header;
+			font-size: var(--text-lg);
+		}
+
+		.section-header h3 {
+			font-size: var(--text-4xl);
+		}
+
+		.with-cta .section-header {
+			justify-self: flex-start;
+			text-align: left;
+		}
+
+		.gallery {
+			grid-area: gallery;
+		}
+
+		.cta {
+			grid-area: cta;
+		}
+	}
+
+	/* ====================================================== */
+
+	.mention-card {
+		display: flex;
+		height: 7rem;
+		justify-content: center;
+		align-items: center;
+		text-align: center;
+		border: 1px solid var(--gray-800);
+		border-radius: 1.5rem;
+		color: var(--gray-300);
+		background: var(--gradient-subtle);
+		box-shadow: var(--shadow-sm);
+	}
+
+	@media (min-width: 50em) {
+		.mention-card {
+			border-radius: 1.5rem;
+			height: 9.5rem;
+		}
+	}
+</style>

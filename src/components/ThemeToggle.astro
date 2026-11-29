@@ -1,10 +1,13 @@
 ---
 import Icon from './CustomIcon.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+
+const t = useTranslations(getLangFromUrl(Astro.url));
 ---
 
 <theme-toggle>
 	<button>
-		<span class="sr-only">Dark theme</span>
+		<span class="sr-only">{t('theme.toggle')}</span>
 		<span class="icon light"><Icon icon="sun" /></span>
 		<span class="icon dark"><Icon icon="moon-stars" /></span>
 	</button>
