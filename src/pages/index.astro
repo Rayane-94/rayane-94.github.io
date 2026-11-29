@@ -36,15 +36,14 @@ const projects = (await getCollection('work'))
 			<header class="hero">
 				<Hero
 					title="Bonjour, je m'appelle Rayane"
-					tagline="Développeur Full Stack passionné par le Web et le mobile, basé à Paris. Diplômé d'un Master Manager Développeur Full Stack, avec 3 ans d'expérience en alternance, je suis à la recherche d'un CDI."
+					tagline="Développeur Full Stack basé en région parisienne et diplômé d'un Mastère à l'EFREI, j'ai 3 ans d'expérience, dont 2 chez SNCF Réseau où j'ai développé en autonomie une application utilisée à l'échelle nationale."
 					align="start"
 				>
 					<div class="roles">
 						<Pill><Icon name="code" size={40} /> Développeur Full Stack</Pill>
 						<Pill><Icon name="briefcase" size={40} /> 3 ans d'expérience</Pill>
 						<Pill><Icon name="graduation" size={40} /> Bac+5</Pill>
-						<Pill><Icon name="soccer" size={40} /> Sportif</Pill>
-						
+						<Pill><Icon name="mdi:calendar-check" size={40} /> Disponible</Pill>
 					</div>
 				</Hero>
 
@@ -63,7 +62,7 @@ const projects = (await getCollection('work'))
 			<section class="section with-background with-cta">
 				<header class="section-header stack gap-2 lg:gap-4">
 					<h3>Mes projets</h3>
-					<p>Venez jeter un coup d'oeil a mes projets effectuer depuis ces dernères années.</p>
+					<p>Une sélection de mes projets les plus récents et les plus aboutis.</p>
 				</header>
 
 				<div class="gallery">
@@ -88,17 +87,16 @@ const projects = (await getCollection('work'))
 
 			<section class="section with-background bg-variant">
 				<header class="section-header stack gap-2 lg:gap-4">
-					<h3>Centre d'interet</h3>
+					<h3>Centres d'intérêt</h3>
 					<p>
-						Découvrez mes passions et centres d'intérêt ci-dessous. 
-						Explorez pour en savoir plus sur ce qui m'inspire au quotidien.
+						Ce qui m'occupe en dehors du code, et parfois un peu dedans.
 					</p>
 				</header>
 
 				<div class="gallery">
 					<Grid variant="small">
 						{
-							['Technologies', 'Football', 'Echecs', 'Lecture', 'Jeux vidéos'].map((brand) => (
+							['Veille IA', 'Bénévolat associatif', 'Randonnée', 'Musculation', 'Échecs', 'Lecture'].map((brand) => (
 								<li class="mention-card">
 									<p>{brand}</p>
 								</li>
@@ -136,7 +134,9 @@ const projects = (await getCollection('work'))
 	@media (min-width: 50em) {
 		.hero {
 			display: grid;
-			grid-template-columns: 6fr 4fr;
+			/* minmax(0, …) : les badges ne peuvent plus élargir la colonne de texte
+			   et rétrécir la photo */
+			grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
 			padding-inline: 2.5rem;
 			gap: 3.75rem;
 		}
@@ -144,6 +144,7 @@ const projects = (await getCollection('work'))
 		.roles {
 			margin-top: 0.5rem;
 			display: flex;
+			flex-wrap: wrap;
 			gap: 0.5rem;
 		}
 

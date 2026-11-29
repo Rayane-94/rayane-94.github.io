@@ -1,10 +1,11 @@
 ---
 title: Application mobile d'un Morpion
 publishDate: 2020-03-04 00:00:00
-img: /assets/morpion.png
+img: /assets/morpion-cover.jpg
 img_alt: image morpion 
 description: |
   J'ai déveloper une interface mobile IOS du morpion en SwiftUI.
+order: 10
 tags:
   - Swift UI
   - Dév Mobile

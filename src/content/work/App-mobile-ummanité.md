@@ -1,59 +1,46 @@
 ---
 title: App mobile Ummanité
 publishDate: 2023-04-01 00:00:00
-img: /assets/ummanite-logo.png
-img_alt: Logo de l'association Ummanité - Application mobile bénévole
+img: /assets/ramasse-cover.jpg
+img_alt: Maquette de l'application mobile Ramasse pour l'association Ummanité, avec les écrans chauffeur et administrateur
 description: |
-  Ce projet est ma plus grande fierté. J'ai réalisé une application mobile de A à Z pour une association en tant que bénévole, durant mon temps libre, et que je continue de développer aujourd'hui. Je les remercie encore de m'avoir fait confiance et de m'avoir attribué cette mission.
+  Ce projet est ma plus grande fierté. Je développe une application mobile pour l'association Ummanité, commencée pendant mon alternance et que je continue bénévolement sur mon temps libre. Je les remercie encore de m'avoir fait confiance.
 tags:
-  - React Native
-  - Expo
-  - Node.js / Express.js
+  - React Native / Expo
+  - Node.js / Express
+  - MongoDB
+  - Cloudinary
 order: 1
+---
+
+### L'association Ummanité
+
+Ummanité est une association à but non lucratif qui vient en aide aux personnes en situation de précarité, autour de trois pôles : **social** (maraudes, colis alimentaires), **santé** et **eau** (forages et puits).
+
+Pour en savoir plus : [ummanite.org](https://ummanite.org/).
 
 ---
 
-### Présentation de l'association Ummanité  
+### Le besoin
 
-Ummanité est une association à but non lucratif qui vient en aide aux personnes en situation de précarité. Elle est organisée autour de **trois pôles principaux** :  
+L'association récupère auprès de partenaires comme **Carrefour** ou **Leclerc** des denrées invendues, qui sont ensuite triées et redistribuées : c'est la **ramasse**. Chaque collecte doit être déclarée par un contrat, et le suivi se faisait jusqu'ici avec du papier et des appels.
 
-- **Pôle social** :  
-  Organisation de maraudes pour soutenir les sans-abris et distribution de colis alimentaires aux familles en difficulté.  
+### L'application
 
-- **Pôle santé** :  
-  Améliorer le quotidien des malades, une priorité pour l’association depuis des années.  
+- **Scan des contrats** : le chauffeur photographie le contrat, l'image est stockée sur Cloudinary et le texte extrait par OCR.
+- **Suivi GPS du camion en temps réel** : les bénévoles au local savent quand il revient et préparent le tri.
+- **Espace administrateur** : tournées, partenaires, comptes et statistiques.
 
-- **Pôle eau** :  
-  Offrir un accès à l’eau potable grâce à des forages et la construction de puits, une nécessité pour les plus démunis dans un monde où 2 milliards de personnes en sont encore privées.  
+### Mon rôle
 
-Pour en savoir plus, consultez leur site officiel : [Ummanité](https://ummanite.org/).  
+Je porte le projet sur toute sa durée : **analyse du besoin et réunions avec l'association, maquettes, développement, tests, déploiement et tests sur le terrain** avec les chauffeurs. Le projet me tient à cœur, alors je continue de le faire avancer sur mon temps libre.
 
----
+Un exemple : l'OCR généré avec l'IA inventait du texte sur les photos floues au lieu de renvoyer une erreur. J'ai ajouté un contrôle de qualité de l'image en amont pour **tester ce que l'IA ne testait pas**.
 
-### Mon rôle dans ce projet  
+### Où en est le projet
 
-L’association collecte des denrées alimentaires auprès de partenaires tels que **Carrefour** ou **Leclerc**. Ces denrées, souvent invendues pour des raisons esthétiques ou de date limite proche, sont récupérées, triées et redistribuées aux bénéficiaires.  
+L'application est toujours en développement et actuellement en **test interne sur le Google Play Console**. Les maquettes (image ci-dessus) ont été validées avec l'association et servent de référence pour la suite du développement. C'est un outil interne à l'association, le code n'est donc pas public.
 
-Cependant, ces collectes nécessitent des contrats formels pour déclarer les entrées et sorties d’aliments, à des fins légales et statistiques. Ces statistiques sont cruciales pour les rapports annuels ou des événements tels que des galas de bienfaisance.  
+À côté de l'application, j'ai aussi développé un petit projet annexe pour l'association : une [automatisation du planning des bénévoles](/work/automatisation-planning-benevoles) sur WhatsApp.
 
----
-
-### Les fonctionnalités de l'application  
-
-Dans le cadre de ce projet, j’ai développé une **application mobile** avec les fonctionnalités suivantes :  
-
-1. **Gestion des contrats** :  
-   - Les chauffeurs peuvent photographier les contrats directement via l’application.  
-   - Les images sont automatiquement stockées sur un cloud (Cloudinary) et sauvegardées dans une base de données MongoDB.  
-
-2. **Suivi de géolocalisation** :  
-   - L’application utilise la géolocalisation pour suivre en temps réel le trajet des camions.  
-   - Cela permet d’optimiser les itinéraires, d’anticiper les retards éventuels et de coordonner les équipes sur place pour le tri des denrées.  
-
----
-
-### État actuel du projet  
-
-Ce projet est encore en cours de développement et sera prochainement déployé sur Android et iOS. Pour des raisons évidentes, ce projet n'est pas public.
-
-Si vous souhaitez plus de détails, n’hésitez pas à me **contacter**.  
+**Stack** : React Native (Expo), Node.js / Express, MongoDB, Cloudinary, Figma.
