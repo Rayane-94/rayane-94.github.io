@@ -1,7 +1,7 @@
 ---
 title: Ummanité mobile app
 publishDate: 2023-04-01 00:00:00
-img: /assets/ramasse-cover.jpg
+img: /assets/ramasse-cover-en.jpg
 img_alt: Mockup of the Ramasse mobile app for the Ummanité charity, showing the driver and admin screens
 description: |
   This is the project I'm proudest of. I'm building a mobile app for the Ummanité charity, which I started during my work-study program and keep developing as a volunteer in my free time. I'm still grateful for the trust they placed in me.

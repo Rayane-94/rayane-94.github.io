@@ -1,7 +1,7 @@
 ---
 title: Messenger-style chat app
 publishDate: 2025-03-04 00:00:00
-img: /assets/messenger-cover.jpg
+img: /assets/messenger-cover-en.jpg
 img_alt: Interface of the real-time chat app, with the conversation list and an open conversation
 description: |
   A real-time chat app built as a team, with React, NestJS, RabbitMQ and GraphQL.

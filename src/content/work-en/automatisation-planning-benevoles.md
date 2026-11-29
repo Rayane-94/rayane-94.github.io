@@ -1,7 +1,7 @@
 ---
 title: Volunteer schedule automation
 publishDate: 2026-11-01 00:00:00
-img: /assets/planning-benevoles-cover.jpg
+img: /assets/planning-benevoles-cover-en.jpg
 img_alt: Volunteer schedule automation, with a WhatsApp attendance poll, a private confirmation request and the coordinator's Google Sheet
 description: |
   A small side project to the Ummanité mobile app: an automation that runs the whole volunteer schedule on WhatsApp (announcements, polls, attendance confirmations, final list), managed by the team from a simple Google Sheet.

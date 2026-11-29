@@ -1,7 +1,7 @@
 ---
 title: Symfony project - Mon Agenda
 publishDate: 2023-11-17 00:00:00
-img: /assets/symfony-cover.jpg
+img: /assets/symfony-cover-en.jpg
 img_alt: Contact form of the Mon Agenda app and the Contact entity in PHP with Doctrine
 description: |
   My first project with the Symfony framework: a small contact management app, built to learn the MVC architecture, Doctrine and forms.
