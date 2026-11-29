@@ -5,7 +5,7 @@ import ProjectPage from '../../../views/ProjectPage.astro';
 // Une page par projet en anglais (src/content/work-en/)
 export async function getStaticPaths() {
 	const work = await getCollection('work-en');
-	return work.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+	return work.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
 const { entry } = Astro.props;

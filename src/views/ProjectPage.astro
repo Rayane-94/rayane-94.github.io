@@ -8,6 +8,7 @@ import Hero from '../components/Hero.astro';
 import Icon from '../components/CustomIcon.astro';
 import Pill from '../components/Pill.astro';
 
+import { render } from 'astro:content';
 import type { ProjectEntry } from '../i18n/projects';
 import { getLangFromUrl, localizePath, useTranslations } from '../i18n/ui';
 
@@ -16,7 +17,7 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);

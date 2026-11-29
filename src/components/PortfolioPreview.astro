@@ -6,8 +6,8 @@ interface Props {
 	project: ProjectEntry;
 }
 
-const { data, slug } = Astro.props.project;
-const href = localizePath(`/work/${slug}`, getLangFromUrl(Astro.url));
+const { data, id } = Astro.props.project;
+const href = localizePath(`/work/${id}`, getLangFromUrl(Astro.url));
 ---
 
 <a class="card" href={href}>
