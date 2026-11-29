@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 import ContactCTA from '../components/ContactCTA.astro';
 import Hero from '../components/Hero.astro';
+import CvButton from '../components/CvButton.astro';
 import { Icon } from 'astro-icon/components';
 
 import { getLangFromUrl } from '../i18n/ui';
@@ -27,6 +28,8 @@ const text = {
 		formation: 'Formation',
 		qualitesTitle: 'Ce qui me caractérise',
 		personnalite: 'Ma personnalité',
+		recosTitle: 'Ce que mes collègues en disent',
+		recosLink: 'Lire les lettres de recommandation complètes sur LinkedIn',
 	},
 	en: {
 		metaTitle: 'About | Rayane Besrour',
@@ -43,6 +46,8 @@ const text = {
 		formation: 'Education',
 		qualitesTitle: 'What defines me',
 		personnalite: 'My personality',
+		recosTitle: 'What my colleagues say',
+		recosLink: 'Read the full recommendation letters on LinkedIn',
 	},
 }[lang];
 
@@ -58,6 +63,38 @@ const formation = fr
 			{ niveau: "Bachelor's", titre: "Bachelor's degree, Application Design & Development", lieu: 'EFREI', dates: '2023 - 2024' },
 			{ niveau: 'Associate', titre: 'Two-year technical degree (BTS SNIR), Computing & Networks', lieu: 'Digital Systems', dates: '2021 - 2023' },
 			{ niveau: 'High school', titre: 'French Baccalauréat (high school diploma)', lieu: 'Engineering Science and Economics majors', dates: '2019 - 2020' },
+		];
+
+// Extraits des lettres de recommandation (publication autorisée par leurs auteurs).
+// Les lettres complètes sont sur LinkedIn ; en anglais, il s'agit de traductions.
+const recommandations = fr
+	? [
+			{
+				citation:
+					"Rayane n'est pas un exécutant passif : c'est un profil curieux, qui a toujours besoin de comprendre la finalité de ses tâches et le \"pourquoi\" derrière chaque choix architectural. […] Malgré une passation extrêmement courte d'une seule journée, il a su s'approprier le code immédiatement et assurer la continuité du projet sans aucune perte de vitesse.",
+				nom: 'Kévin Bourdet',
+				poste: 'Ingénieur Télécom, SNCF Réseau (tuteur)',
+			},
+			{
+				citation:
+					"Au cours de sa mission, Rayane a fait preuve de sérieux, d'autonomie et de curiosité. […] Son implication et sa capacité à apprendre rapidement et prendre des initiatives […] ont été particulièrement appréciées.",
+				nom: 'Vincent Leveaux',
+				poste: "Responsable de l'Unité d'Assistance Réseau Téléphonie, SNCF",
+			},
+		]
+	: [
+			{
+				citation:
+					"Rayane is not a passive executor: he is a curious profile who always needs to understand the purpose of his tasks and the \"why\" behind every architectural choice. […] Despite an extremely short one-day handover, he took ownership of the code immediately and kept the project going without losing any momentum.",
+				nom: 'Kévin Bourdet',
+				poste: 'Telecom Engineer, SNCF Réseau (mentor) · translated from French',
+			},
+			{
+				citation:
+					'Throughout his assignment, Rayane showed seriousness, autonomy and curiosity. […] His commitment and his ability to learn quickly and take initiative […] were particularly appreciated.',
+				nom: 'Vincent Leveaux',
+				poste: 'Head of the Telephony Network Support Unit, SNCF · translated from French',
+			},
 		];
 
 // Badges façon README GitHub : logo + couleur officielle de chaque techno
@@ -127,10 +164,13 @@ const qualites = fr
 			<section>
 				<h2 class="section-title">{text.parcours}</h2>
 				<div class="content">
-					<p class="dispo">
-						<span class="dot" aria-hidden="true"></span>
-						{text.dispo}
-					</p>
+					<div class="dispo-row">
+						<p class="dispo">
+							<span class="dot" aria-hidden="true"></span>
+							{text.dispo}
+						</p>
+						<CvButton />
+					</div>
 
 					{
 						fr ? (
@@ -169,6 +209,26 @@ const qualites = fr
 								</p>
 							)
 						}
+
+						<div class="recos">
+							<p class="recos-title">{text.recosTitle}</p>
+							{
+								recommandations.map((r) => (
+									<figure class="reco">
+										<blockquote>
+											<p>« {r.citation} »</p>
+										</blockquote>
+										<figcaption>
+											<strong>{r.nom}</strong>
+											<span>{r.poste}</span>
+										</figcaption>
+									</figure>
+								))
+							}
+							<a class="recos-link" href="https://www.linkedin.com/in/rayane-besrour/" target="_blank" rel="noopener noreferrer">
+								{text.recosLink} <span aria-hidden="true">→</span>
+							</a>
+						</div>
 					</div>
 
 					<div class="xp">
@@ -415,6 +475,63 @@ const qualites = fr
 		font-size: var(--text-sm);
 		font-weight: 400;
 		color: var(--gray-400);
+	}
+
+	.dispo-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	/* Extraits des lettres de recommandation */
+	.recos {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		margin-top: 1.25rem;
+	}
+
+	.recos-title {
+		font-size: var(--text-sm);
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--gray-400);
+	}
+
+	.reco {
+		margin: 0;
+		padding: 1rem 1.25rem;
+		border: 1px solid var(--gray-800);
+		border-radius: 1rem;
+		background-color: var(--gray-999);
+		box-shadow: var(--shadow-sm);
+	}
+
+	.reco blockquote {
+		margin: 0;
+		font-style: italic;
+		line-height: 1.6;
+	}
+
+	.reco figcaption {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 0.5rem;
+		margin-top: 0.6rem;
+		font-size: var(--text-sm);
+	}
+
+	.reco figcaption span {
+		color: var(--gray-400);
+	}
+
+	.recos-link {
+		align-self: flex-start;
+		font-size: var(--text-sm);
+		font-weight: 600;
+		color: var(--accent-regular);
 	}
 
 	/* Frise de formation */
