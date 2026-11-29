@@ -1,10 +1,11 @@
 ---
-title: Application style Messenger 
+title: Application de messagerie style Messenger
 publishDate: 2025-03-04 00:00:00
-img: /assets/messenger.svg.webp
-img_alt: Application de messagerie style Messenger en React et NestJS
+img: /assets/messenger-cover.jpg
+img_alt: Interface de l'application de messagerie en temps réel, avec la liste des discussions et une conversation
 description: |
   Application de messagerie en temps réel développée en équipe, avec React, NestJS, RabbitMQ et GraphQL.
+order: 6
 tags:
   - React
   - NestJS
@@ -21,4 +22,4 @@ Le frontend, développé en React avec TypeScript, utilise Apollo Client pour in
 Ce projet web, réalisé en groupe en fin d’année sur un peu plus d’une semaine, m’a permis de consolider mes compétences en développement full-stack en mettant en pratique la majorité des technologies vues en cours à l’EFREI. Il m’a également permis de progresser en collaboration d’équipe, en participant activement à la conception d’une application moderne, fonctionnelle et bien structurée.
 
 
-Vous pouvez consulter l'intégralité du projet sur ce repertoire <a href="https://github.com/gyom2003 efrei-projet-web">Github</a>.
+Vous pouvez consulter l'intégralité du projet sur ce dépôt <a href="https://github.com/gyom2003/efrei-projet-web">Github</a>.

@@ -1,7 +1,7 @@
 ---
 title: Scan Care — Rappel de médicaments par scan d'ordonnance
 publishDate: 2026-01-23 00:00:00
-img: /assets/scancare-logo.png
+img: /assets/scancare-cover.jpg
 img_alt: Scan Care, application mobile de rappel de médicaments par scan d'ordonnance
 description: |
   Application mobile qui scanne une ordonnance médicale et notifie l'utilisateur pour ne pas oublier son traitement, grâce à l'OCR et une IA.

@@ -1,41 +1,32 @@
 ---
 title: Projet Symfony - Mon Agenda
-publishDate: 2019-12-01 00:00:00
-img: /assets/symfony-logo.png
-img_alt: Logo Symfony - Framework PHP moderne
+publishDate: 2023-11-17 00:00:00
+img: /assets/symfony-cover.jpg
+img_alt: Formulaire d'ajout de contact de l'application Mon Agenda et entité Contact en PHP avec Doctrine
 description: |
-  Ce projet m'a fait découvrir le framework Symfony pour la première fois ! J'ai développé une application web complète de gestion de contacts avec une interface moderne et intuitive.
+  Mon premier projet avec le framework Symfony : une petite application de gestion de contacts, réalisée pour découvrir l'architecture MVC, Doctrine et les formulaires.
+order: 9
 tags:
   - Symfony
   - Twig
   - Doctrine ORM
 ---
 
-## Découverte du Framework Symfony
+## Découverte du framework Symfony
 
 > Contexte
 
-Ce projet a été ma première vraie expérience avec le framework Symfony pendant ma formation à l'EFREI. Au début, j'étais un peu intimidé par la complexité apparente du framework, mais j'ai rapidement découvert à quel point il était bien conçu et logique dans son organisation.
-
-L'objectif était de créer une application web de gestion de contacts, que j'ai appelée **"Mon Agenda"**. Simple en apparence, mais qui m'a permis d'explorer beaucoup de concepts fondamentaux du développement web moderne.
+Ce projet a été ma première prise en main de Symfony, pendant ma formation à l'EFREI. L'objectif était de créer une petite application de gestion de contacts, **Mon Agenda**, pour comprendre comment le framework est organisé.
 
 > Ce que j'ai réalisé
 
-J'ai développé une application complète permettant de gérer un carnet de contacts. Les utilisateurs peuvent ajouter de nouveaux contacts avec leurs informations (nom, prénom, téléphone, email) et les visualiser dans une interface claire et moderne.
+- Une entité **Contact** (nom, prénom, téléphone) mappée en base avec **Doctrine ORM**.
+- Un **formulaire Symfony** pour ajouter un contact, avec validation et message de confirmation.
+- Des **contrôleurs** et des routes pour l'accueil et l'ajout de contact.
+- Des templates **Twig** basés sur Bootstrap.
 
-Ce qui m'a particulièrement plu dans ce projet, c'est la découverte de l'architecture MVC de Symfony. Tout est parfaitement organisé : les contrôleurs gèrent la logique, les entités représentent les données, et les templates Twig s'occupent de l'affichage. 
+> Ce que j'en retiens
 
-> Les défis techniques rencontrés
+C'était un projet d'apprentissage, pas une application aboutie. Il m'a surtout permis de comprendre le découpage MVC de Symfony (contrôleurs, entités, templates) et le fonctionnement de Doctrine : comment une classe PHP devient une table en base. Symfony fait d'ailleurs partie des technos sur lesquelles je continue de monter en compétence.
 
-Au début, la configuration de Doctrine ORM m'a donné du fil à retordre. Comprendre comment les entités se transforment en tables de base de données, comment créer les migrations, tout ça était nouveau pour moi. Mais une fois qu'on a compris le principe  c'est beaucoup plus clair.
-
-L'intégration de Bootstrap pour le frontend était plus familière, mais j'ai appris à bien l'adapter avec les templates Twig. J'ai créé une interface qui ressemble à un site e-commerce moderne, avec des cartes pour afficher les informations et une navigation intuitive.
-
-> Technologies utilisées
-
-- **Symfony** : Le framework PHP qui m'a tant impressionné
-- **Bootstrap** : Pour une interface moderne et responsive  
-- **Doctrine ORM** : Pour la gestion élégante de la base de données
-- **Twig** : Le moteur de templates qui simplifie tout
-
-Vous pouvez consulter l'intégralité du projet sur [GitHub](https://github.com/Rayane-94/Symfony-Projet) .
+Vous pouvez consulter le projet sur [GitHub](https://github.com/Rayane-94/Symfony-Projet).

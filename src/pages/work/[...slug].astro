@@ -49,13 +49,7 @@ const { Content } = await entry.render();
 						<img 
 							src={entry.data.img} 
 							alt={entry.data.img_alt || ''} 
-							class={`hero-image ${
-								entry.data.img?.includes('morpion.png') ||
-								entry.data.img?.includes('symfony-logo.png')
-								? 'large-image' : entry.data.img?.includes('scancare-logo')
-								? 'mobile-image' : entry.data.img?.includes('messenger.svg.webp')
-								? 'icon-image' : ''
-							}`}
+							class="hero-image"
 						/>
 					)}
 					<div class="content">
@@ -113,35 +107,13 @@ const { Content } = await entry.render();
 		margin: 0 auto;
 	}
 
-	/* Style par défaut pour toutes les images hero */
+	/* Toutes les couvertures sont au même format 16:9 */
 	.hero-image {
 		width: 100%;
-		max-width: 600px;
+		max-width: 900px;
 		height: auto;
-	}
-
-	/* Style spécial pour les images trop grandes (morpion, symfony) */
-	.hero-image.large-image {
-		max-width: 400px;
-		max-height: 300px;
-		object-fit: contain;
-	}
-
-	/* Style pour les logos/icônes simples (messenger) */
-	.hero-image.icon-image {
-		max-width: 180px;
-		max-height: 180px;
-		object-fit: contain;
-	}
-
-	/* Style pour les screenshots mobiles en portrait (scan-care) */
-	.hero-image.mobile-image {
-		max-width: 320px;
-		max-height: 640px;
-		object-fit: contain;
-		background: none;
-		border: none;
-		box-shadow: none;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
 	}
 
 	.content > :global(* + *) {

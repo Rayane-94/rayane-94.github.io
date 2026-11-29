@@ -5,6 +5,7 @@ img: /assets/escapegame.png
 img_alt: Interface web de gestion d’un Escape Game à distance en partenariat avec la Marine nationale.
 description: |
  Dans ce projet, j'ai développé une interface Web permettant aux administrateurs de gérer un Escape Game de manière automatique, manuelle ou via des scénarios aléatoires.
+order: 7
 tags:
   - HTML / CSS
   - JS

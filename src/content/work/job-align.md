@@ -1,7 +1,7 @@
 ---
 title: JobAlign — Analyse CV / offre d'emploi par IA locale
 publishDate: 2026-05-27 00:00:00
-img: /assets/job-align-logo.jpeg
+img: /assets/jobalign-cover.jpg
 img_alt: JobAlign, analyseur de CV et d'offres d'emploi propulsé par une IA locale
 description: |
   Analyseur de CV et d'offres d'emploi propulsé par une IA locale, avec score de correspondance et génération de lettre de motivation.
