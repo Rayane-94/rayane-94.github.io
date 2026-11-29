@@ -10,6 +10,7 @@ import Pill from '../components/Pill.astro';
 import PortfolioPreview from '../components/PortfolioPreview.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 import Skills from '../components/Skills.astro';
+import CvButton from '../components/CvButton.astro';
 
 import { getProjects } from '../i18n/projects';
 import { getLangFromUrl, localizePath } from '../i18n/ui';
@@ -63,6 +64,9 @@ const text = {
 						<Pill><Icon name="briefcase" size={40} /> {text.pills[1]}</Pill>
 						<Pill><Icon name="graduation" size={40} /> {text.pills[2]}</Pill>
 						<Pill><Icon name="mdi:calendar-check" size={40} /> {text.pills[3]}</Pill>
+					</div>
+					<div class="hero-actions">
+						<CvButton />
 					</div>
 				</Hero>
 
@@ -142,6 +146,13 @@ const text = {
 		display: none;
 	}
 
+	/* Bouton CV : centré sur mobile, aligné à gauche sur grand écran */
+	.hero-actions {
+		display: flex;
+		justify-content: center;
+		margin-top: 0.75rem;
+	}
+
 	.hero img {
 		aspect-ratio: 4 / 5;
 		object-fit: cover;
@@ -158,6 +169,10 @@ const text = {
 			grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
 			padding-inline: 2.5rem;
 			gap: 3.75rem;
+		}
+
+		.hero-actions {
+			justify-content: flex-start;
 		}
 
 		.roles {

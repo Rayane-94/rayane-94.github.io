@@ -1,0 +1,65 @@
+---
+// Bouton « Télécharger mon CV » : CV français sur le site français, CV anglais sur /en/
+import { Icon } from 'astro-icon/components';
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+
+<a class="cv" href={t('cv.href')} download>
+	<Icon name="mdi:download" aria-hidden="true" />
+	{t('cv.download')}
+</a>
+
+<style>
+	/* Bouton plein vert-turquoise : contraste avec le violet des badges et du thème,
+	   en mode clair comme en mode sombre (texte blanc lisible sur les deux teintes) */
+	.cv {
+		--cv-from: #0f766e;
+		--cv-to: #059669;
+
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		align-self: flex-start;
+		padding: 0.75rem 1.5rem;
+		border-radius: 999rem;
+		background: linear-gradient(135deg, var(--cv-from), var(--cv-to));
+		color: #fff;
+		font-family: var(--font-brand);
+		font-weight: 600;
+		font-size: var(--text-md);
+		text-decoration: none;
+		box-shadow: var(--shadow-md);
+		transition:
+			transform 0.2s ease,
+			box-shadow 0.2s ease;
+	}
+
+	.cv:hover,
+	.cv:focus-visible {
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-lg);
+	}
+
+	.cv:focus-visible {
+		outline: 2px solid var(--cv-to);
+		outline-offset: 3px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.cv {
+			transition: none;
+		}
+		.cv:hover,
+		.cv:focus-visible {
+			transform: none;
+		}
+	}
+
+	.cv :global(svg) {
+		width: 1.2em;
+		height: 1.2em;
+	}
+</style>

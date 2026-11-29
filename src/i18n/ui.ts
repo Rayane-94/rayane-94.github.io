@@ -26,6 +26,8 @@ export const ui = {
 		'cta.button': 'Envoyez-moi un message',
 		'footer.copied': 'Copié !',
 		'work.back': 'Projets',
+		'cv.download': 'Télécharger mon CV',
+		'cv.href': '/cv/CV_Rayane_Besrour_Developpeur_Full_Stack.pdf',
 	},
 	en: {
 		'nav.home': 'Home',
@@ -41,6 +43,8 @@ export const ui = {
 		'cta.button': 'Send me a message',
 		'footer.copied': 'Copied!',
 		'work.back': 'Projects',
+		'cv.download': 'Download my resume',
+		'cv.href': '/cv/CV_Rayane_Besrour_Full_Stack_Developer_EN.pdf',
 	},
 } as const;
 
