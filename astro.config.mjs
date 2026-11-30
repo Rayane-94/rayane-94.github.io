@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://rayane-94.github.io',
+  site: 'https://rayanebesrour.fr',
   // Astro 7 compresse le HTML en mode « jsx » par défaut, ce qui supprime les espaces
   // entre balises (ex. « SNCF Réseau <span>2 ans</span> »). On garde l'ancien comportement.
   compressHTML: true,

@@ -4,7 +4,7 @@
 
 Vous êtes tombé sur le code source de mon portfolio ? Parfait ! 
 
-**Rendez-vous sur [rayane-94.github.io](https://rayane-94.github.io/) pour découvrir :**
+**Rendez-vous sur [rayanebesrour.fr](https://rayanebesrour.fr/) pour découvrir :**
 - Mon parcours de développeur 🎯
 - Quelques projets réalisés 💻
 - Mes passion ☕
@@ -18,7 +18,7 @@ Ce portfolio a été développé avec Astro, un framework moderne et performant 
 
 Si mon profil vous intéresse ou si vous voulez juste discuter avec moi : 
 
-- 🌐 **Portfolio :** [rayane-94.github.io](https://rayane-94.github.io/)
+- 🌐 **Portfolio :** [rayanebesrour.fr](https://rayanebesrour.fr/)
 - 💼 **LinkedIn :** https://www.linkedin.com/in/rayane-besrour/
 - 📧 **Email :** rayanebesrour.pro@gmail.com
 
